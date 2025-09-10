@@ -279,7 +279,7 @@ sealed partial class AdoTypeInfoResolverFactory : PgTypeInfoResolverFactory
                 MatchRequirement.DataTypeName);
 
             // UInt internal types
-            foreach (var dataTypeName in new[] { DataTypeNames.Oid, DataTypeNames.Xid, DataTypeNames.Cid, DataTypeNames.RegType, DataTypeNames.RegConfig })
+            foreach (var dataTypeName in new[] { DataTypeNames.Oid, DataTypeNames.Cid, DataTypeNames.RegType, DataTypeNames.RegConfig })
             {
                 mappings.AddStructType<uint>(dataTypeName,
                     static (options, mapping, _) => mapping.CreateInfo(options, new UInt32Converter()),
@@ -292,6 +292,11 @@ sealed partial class AdoTypeInfoResolverFactory : PgTypeInfoResolverFactory
                 MatchRequirement.DataTypeName);
             mappings.AddStructType<byte>(DataTypeNames.Char,
                 static (options, mapping, _) => mapping.CreateInfo(options, new InternalCharConverter<byte>()),
+                MatchRequirement.DataTypeName);
+
+            // xid for PgPro
+            mappings.AddStructType<ulong>(DataTypeNames.Xid,
+                static (options, mapping, _) => mapping.CreateInfo(options, new UInt64Converter()),
                 MatchRequirement.DataTypeName);
 
             // Xid8
@@ -469,7 +474,7 @@ sealed partial class AdoTypeInfoResolverFactory : PgTypeInfoResolverFactory
             mappings.AddArrayType<IDictionary<string, string?>>("hstore");
 
             // UInt internal types
-            foreach (var dataTypeName in new[] { DataTypeNames.Oid, DataTypeNames.Xid, DataTypeNames.Cid, DataTypeNames.RegType, (string)DataTypeNames.RegConfig })
+            foreach (var dataTypeName in new[] { DataTypeNames.Oid, DataTypeNames.Cid, DataTypeNames.RegType, (string)DataTypeNames.RegConfig })
             {
                 mappings.AddStructArrayType<uint>(dataTypeName);
             }
@@ -477,6 +482,9 @@ sealed partial class AdoTypeInfoResolverFactory : PgTypeInfoResolverFactory
             // Char
             mappings.AddStructArrayType<char>(DataTypeNames.Char);
             mappings.AddStructArrayType<byte>(DataTypeNames.Char);
+
+            // xid PgPro
+            mappings.AddStructArrayType<ulong>(DataTypeNames.Xid);
 
             // Xid8
             mappings.AddStructArrayType<ulong>(DataTypeNames.Xid8);
