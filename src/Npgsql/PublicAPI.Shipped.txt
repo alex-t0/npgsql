@@ -966,7 +966,7 @@ Npgsql.Replication.PgOutput.Messages.RollbackPreparedMessage.RollbackPreparedFla
 Npgsql.Replication.PgOutput.Messages.RollbackPreparedMessage.TransactionPrepareTimestamp.get -> System.DateTime
 Npgsql.Replication.PgOutput.Messages.RollbackPreparedMessage.TransactionRollbackTimestamp.get -> System.DateTime
 Npgsql.Replication.PgOutput.Messages.StreamAbortMessage
-Npgsql.Replication.PgOutput.Messages.StreamAbortMessage.SubtransactionXid.get -> uint
+Npgsql.Replication.PgOutput.Messages.StreamAbortMessage.SubtransactionXid.get -> ulong
 Npgsql.Replication.PgOutput.Messages.StreamCommitMessage
 Npgsql.Replication.PgOutput.Messages.StreamCommitMessage.CommitLsn.get -> NpgsqlTypes.NpgsqlLogSequenceNumber
 Npgsql.Replication.PgOutput.Messages.StreamCommitMessage.Flags.get -> byte
@@ -981,10 +981,10 @@ Npgsql.Replication.PgOutput.Messages.StreamStartMessage.StreamSegmentIndicator.g
 Npgsql.Replication.PgOutput.Messages.StreamStopMessage
 Npgsql.Replication.PgOutput.Messages.TransactionalMessage
 Npgsql.Replication.PgOutput.Messages.TransactionalMessage.TransactionalMessage() -> void
-Npgsql.Replication.PgOutput.Messages.TransactionalMessage.TransactionXid.get -> uint?
+Npgsql.Replication.PgOutput.Messages.TransactionalMessage.TransactionXid.get -> ulong?
 Npgsql.Replication.PgOutput.Messages.TransactionControlMessage
 Npgsql.Replication.PgOutput.Messages.TransactionControlMessage.TransactionControlMessage() -> void
-Npgsql.Replication.PgOutput.Messages.TransactionControlMessage.TransactionXid.get -> uint
+Npgsql.Replication.PgOutput.Messages.TransactionControlMessage.TransactionXid.get -> ulong
 Npgsql.Replication.PgOutput.Messages.TruncateMessage
 Npgsql.Replication.PgOutput.Messages.TruncateMessage.Options.get -> Npgsql.Replication.PgOutput.Messages.TruncateMessage.TruncateOptions
 Npgsql.Replication.PgOutput.Messages.TruncateMessage.Relations.get -> System.Collections.Generic.IReadOnlyList<Npgsql.Replication.PgOutput.Messages.RelationMessage!>!

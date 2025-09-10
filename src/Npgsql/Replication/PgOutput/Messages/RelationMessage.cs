@@ -43,7 +43,7 @@ public sealed class RelationMessage : TransactionalMessage
     internal RelationMessage() {}
 
     internal RelationMessage Populate(
-        NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, uint? transactionXid, uint relationId, string ns,
+        NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, ulong? transactionXid, uint relationId, string ns,
         string relationName, ReplicaIdentitySetting relationReplicaIdentitySetting)
     {
         base.Populate(walStart, walEnd, serverClock, transactionXid);

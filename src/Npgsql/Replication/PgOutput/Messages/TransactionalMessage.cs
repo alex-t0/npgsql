@@ -11,9 +11,9 @@ public abstract class TransactionalMessage : PgOutputReplicationMessage
     /// <summary>
     /// Xid of the transaction (only present for streamed transactions).
     /// </summary>
-    public uint? TransactionXid { get; private set; }
+    public ulong? TransactionXid { get; private set; }
 
-    private protected void Populate(NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, uint? transactionXid)
+    private protected void Populate(NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, ulong? transactionXid)
     {
         base.Populate(walStart, walEnd, serverClock);
 

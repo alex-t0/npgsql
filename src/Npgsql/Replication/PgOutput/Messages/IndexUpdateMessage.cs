@@ -31,7 +31,7 @@ public sealed class IndexUpdateMessage : UpdateMessage
     }
 
     internal UpdateMessage Populate(
-        NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, uint? transactionXid,
+        NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, ulong? transactionXid,
         RelationMessage relation, ushort numColumns)
     {
         base.Populate(walStart, walEnd, serverClock, transactionXid, relation);

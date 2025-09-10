@@ -16,7 +16,7 @@ public abstract class DeleteMessage : TransactionalMessage
     private protected DeleteMessage() {}
 
     private protected DeleteMessage Populate(
-        NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, uint? transactionXid,
+        NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, ulong? transactionXid,
         RelationMessage relation)
     {
         base.Populate(walStart, walEnd, serverClock, transactionXid);

@@ -22,7 +22,7 @@ public abstract class PreparedTransactionControlMessage : TransactionControlMess
     private protected PreparedTransactionControlMessage Populate(
         NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock,
         NpgsqlLogSequenceNumber firstLsn, NpgsqlLogSequenceNumber secondLsn, DateTime timestamp,
-        uint transactionXid, string transactionGid)
+        ulong transactionXid, string transactionGid)
     {
         base.Populate(walStart, walEnd, serverClock, transactionXid);
 

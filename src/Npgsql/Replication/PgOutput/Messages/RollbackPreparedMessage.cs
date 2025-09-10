@@ -38,7 +38,7 @@ public sealed class RollbackPreparedMessage : PreparedTransactionControlMessage
     internal RollbackPreparedMessage Populate(
         NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, RollbackPreparedFlags flags,
         NpgsqlLogSequenceNumber preparedTransactionEndLsn, NpgsqlLogSequenceNumber rollbackPreparedEndLsn, DateTime transactionPrepareTimestamp, DateTime transactionRollbackTimestamp,
-        uint transactionXid, string transactionGid)
+        ulong transactionXid, string transactionGid)
     {
         base.Populate(walStart, walEnd, serverClock,
             firstLsn: preparedTransactionEndLsn,

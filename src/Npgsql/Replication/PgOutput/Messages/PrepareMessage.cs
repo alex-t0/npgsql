@@ -18,7 +18,7 @@ public sealed class PrepareMessage : PrepareMessageBase
     internal PrepareMessage Populate(
         NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, PrepareFlags flags,
         NpgsqlLogSequenceNumber prepareLsn, NpgsqlLogSequenceNumber prepareEndLsn, DateTime transactionPrepareTimestamp,
-        uint transactionXid, string transactionGid)
+        ulong transactionXid, string transactionGid)
     {
         base.Populate(walStart, walEnd, serverClock,
             prepareLsn: prepareLsn,

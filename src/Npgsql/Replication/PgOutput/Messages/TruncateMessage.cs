@@ -22,7 +22,7 @@ public sealed class TruncateMessage : TransactionalMessage
     internal TruncateMessage() {}
 
     internal TruncateMessage Populate(
-        NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, uint? transactionXid, TruncateOptions options,
+        NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, ulong? transactionXid, TruncateOptions options,
         ReadOnlyArrayBuffer<RelationMessage> relations)
     {
         base.Populate(walStart, walEnd, serverClock, transactionXid);

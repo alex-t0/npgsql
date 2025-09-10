@@ -32,7 +32,7 @@ public sealed class LogicalDecodingMessage : TransactionalMessage
     internal LogicalDecodingMessage() {}
 
     internal LogicalDecodingMessage Populate(NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock,
-        uint? transactionXid, byte flags, NpgsqlLogSequenceNumber messageLsn, string prefix, Stream data)
+        ulong? transactionXid, byte flags, NpgsqlLogSequenceNumber messageLsn, string prefix, Stream data)
     {
         base.Populate(walStart, walEnd, serverClock, transactionXid);
         Flags = flags;

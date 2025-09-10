@@ -28,7 +28,7 @@ public abstract class PrepareMessageBase : PreparedTransactionControlMessage
     internal new PrepareMessageBase Populate(
         NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock,
         NpgsqlLogSequenceNumber prepareLsn, NpgsqlLogSequenceNumber prepareEndLsn, DateTime transactionPrepareTimestamp,
-        uint transactionXid, string transactionGid)
+        ulong transactionXid, string transactionGid)
     {
         base.Populate(walStart, walEnd, serverClock,
             firstLsn: prepareLsn,

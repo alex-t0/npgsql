@@ -33,7 +33,7 @@ public sealed class CommitPreparedMessage : PreparedTransactionControlMessage
     internal CommitPreparedMessage Populate(
         NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, CommitPreparedFlags flags,
         NpgsqlLogSequenceNumber commitPreparedLsn, NpgsqlLogSequenceNumber commitPreparedEndLsn, DateTime transactionCommitTimestamp,
-        uint transactionXid, string transactionGid)
+        ulong transactionXid, string transactionGid)
     {
         base.Populate(walStart, walEnd, serverClock,
             firstLsn: commitPreparedLsn,

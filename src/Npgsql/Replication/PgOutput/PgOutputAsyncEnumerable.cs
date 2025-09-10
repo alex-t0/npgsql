@@ -177,7 +177,7 @@ sealed class PgOutputAsyncEnumerable : IAsyncEnumerable<PgOutputReplicationMessa
             }
             case BackendReplicationMessageCode.Relation:
             {
-                uint? transactionXid;
+                ulong? transactionXid;
                 if (inStreamingTransaction)
                 {
                     await buf.EnsureAsync(10).ConfigureAwait(false);

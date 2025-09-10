@@ -22,7 +22,7 @@ public sealed class KeyDeleteMessage : DeleteMessage
         => _tupleEnumerable = new(connector);
 
     internal KeyDeleteMessage Populate(
-        NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, uint? transactionXid,
+        NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock, ulong? transactionXid,
         RelationMessage relation, ushort numColumns)
     {
         base.Populate(walStart, walEnd, serverClock, transactionXid, relation);

@@ -22,7 +22,7 @@ public sealed class BeginMessage : TransactionControlMessage
     internal BeginMessage() {}
 
     internal BeginMessage Populate(NpgsqlLogSequenceNumber walStart, NpgsqlLogSequenceNumber walEnd, DateTime serverClock,
-        NpgsqlLogSequenceNumber transactionFinalLsn, DateTime transactionCommitTimestamp, uint transactionXid)
+        NpgsqlLogSequenceNumber transactionFinalLsn, DateTime transactionCommitTimestamp, ulong transactionXid)
     {
         base.Populate(walStart, walEnd, serverClock, transactionXid);
         TransactionFinalLsn = transactionFinalLsn;
